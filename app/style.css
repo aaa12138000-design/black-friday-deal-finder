@@ -1,0 +1,131 @@
+/* Deal Beacon — warm paper, deep ink, one loud sale accent. No web fonts, no images:
+   the whole look is CSS, so the first load is just these files. */
+
+:root {
+  --paper: #faf5ec;
+  --card: #fffdf8;
+  --ink: #221c14;
+  --muted: #6b6156;
+  --line: #e6dccb;
+  --accent: #c2410c;
+  --accent-soft: #fff1e6;
+  --green: #2b7a3d;
+  --green-soft: #e6f4e8;
+  --amber: #9a6a00;
+  --amber-soft: #fff4d6;
+  --grey: #6c757d;
+  --grey-soft: #eef0f1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--accent); }
+
+header {
+  background: var(--ink);
+  color: #fdf8ef;
+  padding: 22px 20px 18px;
+}
+
+header .wrap, main, footer .wrap { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+header h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+header h1 a { color: #fdf8ef; text-decoration: none; }
+header h1 .beacon { color: #ffb703; }
+header p { margin: 6px 0 0; color: #d8cfc0; max-width: 640px; }
+
+main { padding: 20px 20px 40px; }
+
+.picks { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+.picks h2 { margin: 0 0 10px; font-size: 19px; }
+.picks ol { margin: 0; padding: 0; list-style: none; }
+.picks li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.picks li:first-child { border-top: 0; }
+.picks .rank {
+  display: inline-flex; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+  align-items: center; justify-content: center; flex: none;
+}
+.picks a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.picks a:hover { text-decoration: underline; }
+.pick-price { color: var(--muted); }
+.pick-why { color: var(--muted); font-size: 14px; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; margin-bottom: 10px;
+}
+.controls label { font-size: 13px; font-weight: 600; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+.controls label:first-child { flex: 1 1 220px; }
+.controls input, .controls select {
+  font: inherit; font-size: 15px; color: var(--ink);
+  border: 1px solid #cbbfa8; border-radius: 8px; background: #fff; padding: 8px 10px;
+}
+.controls input:focus, .controls select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.count { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+}
+.card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.store { color: var(--accent); }
+.category { color: var(--muted); }
+.card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.price { margin: 0; font-size: 16px; }
+.price strong { font-size: 24px; }
+.price s { color: var(--muted); }
+.price.big strong { font-size: 32px; }
+.off {
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+.save { margin: 0; color: var(--green); font-weight: 600; }
+.why { margin: 0; font-size: 14px; color: var(--muted); }
+.verdict { font-weight: 700; font-size: 11px; letter-spacing: 0.05em; border-radius: 4px; padding: 2px 6px; white-space: nowrap; }
+.verdict-new-low { background: var(--green-soft); color: var(--green); }
+.verdict-strong { background: var(--amber-soft); color: var(--amber); }
+.verdict-routine { background: var(--grey-soft); color: var(--grey); }
+.meta { margin: 0; font-size: 12.5px; color: var(--muted); }
+.buy {
+  display: inline-block; background: var(--accent); color: #fff; font-weight: 700;
+  text-decoration: none; border-radius: 8px; padding: 8px 14px; margin-top: auto;
+}
+.buy:hover { background: #9a3412; }
+.buy.big { font-size: 17px; padding: 10px 18px; }
+.empty { color: var(--muted); }
+
+.detail { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+.detail h1 { margin: 8px 0 10px; font-size: 26px; line-height: 1.25; }
+.detail h2 { font-size: 18px; margin: 18px 0 6px; }
+.detail dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 14px 0; }
+.detail dt { font-weight: 700; color: var(--muted); }
+.detail dd { margin: 0; }
+.note { font-size: 13px; color: var(--muted); }
+.back { font-weight: 600; }
+
+footer { border-top: 1px solid var(--line); padding: 18px 0 28px; color: var(--muted); font-size: 13.5px; }
+footer p { margin: 6px 0; }
+
+@media (max-width: 640px) {
+  header h1 { font-size: 24px; }
+  main { padding: 14px 14px 28px; }
+  header .wrap, main, footer .wrap { padding-left: 14px; padding-right: 14px; }
+  .grid { grid-template-columns: 1fr; }
+  .controls label:first-child { flex-basis: 100%; }
+  .detail dl { grid-template-columns: 1fr; gap: 0; }
+  .detail dd { margin-bottom: 8px; }
+}
